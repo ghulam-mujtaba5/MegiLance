@@ -285,7 +285,7 @@ export default function RefundRequestWizard({
           onClick={() => setRefundData({ ...refundData, refundType: 'full' })}
         >
           <h4>Full Refund</h4>
-          <div className={commonStyles.amount}>${originalAmount.toFixed(2)}</div>
+          <div className={commonStyles.amount}>${(Number(originalAmount) || 0).toFixed(2)}</div>
           <p>Request complete refund of payment</p>
         </div>
 
@@ -426,7 +426,7 @@ export default function RefundRequestWizard({
   };
 
   const validateStep3 = async () => {
-    if (refundData.refundAmount <= 0 || refundData.refundAmount > originalAmount) {
+    if (refundData.refundAmount <= 0 || (originalAmount > 0 && refundData.refundAmount > originalAmount)) {
       showToast('Invalid refund amount');
       return false;
     }
@@ -457,7 +457,14 @@ export default function RefundRequestWizard({
       });
 
       await api.refunds.request(formData);
-      router.push('/payments/refunds');
+      const userRole = (typeof window !== 'undefined' && (localStorage.getItem('ml_user_role') || localStorage.getItem('portal_area'))) || 'client';
+      if (userRole === 'admin') {
+        router.push('/admin/refunds');
+      } else if (userRole === 'freelancer') {
+        router.push('/freelancer/earnings');
+      } else {
+        router.push('/client/payments');
+      }
     } catch (error) {
       console.error('Error:', error);
       setIsSubmitting(false);

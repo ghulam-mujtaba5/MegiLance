@@ -202,6 +202,9 @@ export default function PortalNavbar({ userType = 'client', onMenuToggle, isSide
       },
     ];
 
+    const isRealAdmin = authUser?.role === 'admin' || authUser?.user_type === 'admin';
+    const isDemoMode = process.env.NEXT_PUBLIC_SHOW_DEMO_LOGIN === 'true';
+
     if (userType !== 'client') {
       baseItems.push({
         label: 'Switch to Client View',
@@ -216,7 +219,7 @@ export default function PortalNavbar({ userType = 'client', onMenuToggle, isSide
         icon: <Briefcase size={16} />,
       });
     }
-    if (userType !== 'admin') {
+    if (userType !== 'admin' && (isRealAdmin || isDemoMode)) {
       baseItems.push({
         label: 'Switch to Admin View',
         onClick: () => handleSwitchRole('admin'),
@@ -231,12 +234,21 @@ export default function PortalNavbar({ userType = 'client', onMenuToggle, isSide
     });
 
     return baseItems;
-  }, [userType, handleLogout, handleSwitchRole]);
+  }, [userType, authUser, handleLogout, handleSwitchRole]);
 
   const helpMenuItems = [
     { label: 'Help Center', href: '/help', icon: <BookOpen size={16} />, description: 'Browse help articles' },
     { label: 'Report an Issue', href: '/feedback', icon: <Flag size={16} />, description: 'Report bugs or suggest features' },
-    { label: 'Keyboard Shortcuts', icon: <Keyboard size={16} />, description: 'Ctrl+K to search', onClick: () => {} },
+    { 
+      label: 'Keyboard Shortcuts', 
+      icon: <Keyboard size={16} />, 
+      description: 'Ctrl+K to search', 
+      onClick: () => {
+        if (typeof window !== 'undefined') {
+          window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true }));
+        }
+      } 
+    },
     { label: 'Contact Support', href: `/${userType}/support`, icon: <Mail size={16} />, description: 'Get help from our team' },
   ];
 

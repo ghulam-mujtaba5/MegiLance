@@ -4,6 +4,7 @@
 import React, { useState, useEffect, useMemo } from "react";
 import { useThemeStyles } from "@/app/hooks/useThemeMode";
 import { useRouter } from "next/navigation";
+import { useAuth } from "@/hooks/useAuth";
 import { cn } from "@/lib/utils";
 import {
   Settings as SettingsIcon,
@@ -40,6 +41,7 @@ interface SettingsCategory {
 
 const Settings: React.FC = () => {
   const router = useRouter();
+  const { user } = useAuth();
   const [mounted, setMounted] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
 
@@ -47,10 +49,13 @@ const Settings: React.FC = () => {
     setMounted(true);
   }, []);
 
+  const userRole = (user?.user_type || user?.role || "").toLowerCase();
   const portalArea =
-    typeof window !== "undefined"
-      ? localStorage.getItem("portal_area") || "client"
-      : "client";
+    userRole === "admin" || userRole === "freelancer" || userRole === "client"
+      ? userRole
+      : typeof window !== "undefined"
+        ? localStorage.getItem("portal_area") || "client"
+        : "client";
   const basePath =
     portalArea === "admin"
       ? "/admin"
@@ -120,7 +125,7 @@ const Settings: React.FC = () => {
             icon: <FileText size={20} />,
             title: "Invoices & Receipts",
             desc: "View and download billing statements and invoices",
-            path: `${basePath}/invoices`,
+            path: portalArea === "admin" ? "/admin/payments/invoices" : `${basePath}/invoices`,
           },
         ],
       },

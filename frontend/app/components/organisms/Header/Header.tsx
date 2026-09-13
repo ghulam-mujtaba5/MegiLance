@@ -134,11 +134,22 @@ export default function Header() {
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
   const navRef = useRef<HTMLElement>(null);
 
-  const dashboardUrl = user?.user_type === 'client' 
+  const userRole = (
+    user?.user_type ||
+    user?.role ||
+    (typeof window !== 'undefined' ? (localStorage.getItem('ml_user_role') || localStorage.getItem('portal_area')) : '') ||
+    ''
+  ).toLowerCase();
+  const dashboardUrl = userRole === 'client' 
     ? '/client/dashboard' 
-    : user?.user_type === 'admin' 
+    : userRole === 'admin' 
     ? '/admin/dashboard' 
     : '/freelancer/dashboard';
+  const profileUrl = userRole === 'admin'
+    ? '/admin/profile'
+    : userRole === 'client'
+    ? '/client/profile'
+    : '/freelancer/profile';
 
   // Hydration handling
   useEffect(() => setIsMounted(true), []);
@@ -295,7 +306,7 @@ export default function Header() {
                       Dashboard
                     </Button>
                   </Link>
-                  <Link href={user?.user_type === 'client' ? '/client/profile' : '/freelancer/profile'} className="flex items-center gap-2 text-sm font-medium text-slate-700 dark:text-slate-200 hover:opacity-80 transition-opacity">
+                  <Link href={profileUrl} className="flex items-center gap-2 text-sm font-medium text-slate-700 dark:text-slate-200 hover:opacity-80 transition-opacity">
                     <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-blue-600 to-indigo-600 text-white flex items-center justify-center font-bold text-xs shadow-sm">
                       {user?.name ? user.name.charAt(0).toUpperCase() : 'U'}
                     </div>
@@ -412,4 +423,3 @@ export default function Header() {
     </>
   );
 }
-

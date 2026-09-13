@@ -90,12 +90,22 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   }, [authUser]);
 
   const area: 'client' | 'freelancer' | 'admin' = useMemo(() => {
-    if (!pathname) return 'client';
-    if (pathname.startsWith('/client')) return 'client';
-    if (pathname.startsWith('/freelancer')) return 'freelancer';
-    if (pathname.startsWith('/admin')) return 'admin';
+    if (pathname?.startsWith('/admin')) return 'admin';
+    if (pathname?.startsWith('/freelancer')) return 'freelancer';
+    if (pathname?.startsWith('/client')) return 'client';
+
+    const authRole = (authUser?.user_type || authUser?.role || '').toLowerCase();
+    if (authRole === 'admin' || authRole === 'freelancer' || authRole === 'client') {
+      return authRole as 'client' | 'freelancer' | 'admin';
+    }
+
+    const stored = typeof window !== 'undefined' ? window.localStorage.getItem('portal_area') : null;
+    if (stored === 'admin' || stored === 'freelancer' || stored === 'client') {
+      return stored as 'client' | 'freelancer' | 'admin';
+    }
+
     return 'client';
-  }, [pathname]);
+  }, [pathname, authUser]);
 
   // Announce route changes to screen readers
   const [routeAnnouncement, setRouteAnnouncement] = useState('');

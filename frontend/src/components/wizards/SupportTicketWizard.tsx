@@ -113,8 +113,14 @@ export default function SupportTicketWizard({ userId, userEmail }: SupportTicket
     description: '',
     attachments: [],
     contactMethod: 'email',
-    contactDetails: userEmail
+    contactDetails: userEmail || ''
   });
+
+  React.useEffect(() => {
+    if (userEmail && !ticketData.contactDetails) {
+      setTicketData(prev => ({ ...prev, contactDetails: userEmail }));
+    }
+  }, [userEmail, ticketData.contactDetails]);
 
   const addAttachment = (files: FileList | null) => {
     if (!files) return;
@@ -492,7 +498,14 @@ export default function SupportTicketWizard({ userId, userEmail }: SupportTicket
       });
 
       await api.supportTickets.create(formData);
-      router.push('/support/tickets');
+      const userRole = (typeof window !== 'undefined' && (localStorage.getItem('ml_user_role') || localStorage.getItem('portal_area'))) || 'client';
+      if (userRole === 'freelancer') {
+        router.push('/freelancer/support');
+      } else if (userRole === 'admin') {
+        router.push('/admin/support');
+      } else {
+        router.push('/client/help');
+      }
     } catch (error) {
       console.error('Error:', error);
       setIsSubmitting(false);

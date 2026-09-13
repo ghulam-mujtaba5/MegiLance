@@ -1,30 +1,31 @@
-// @AI-HINT: Root invoices page - redirects to role-specific invoices view
+// @AI-HINT: Root invoices page - redirects to role-specific invoices view using useAuth to avoid localStorage race conditions
 'use client';
 
 import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { getAuthToken } from '@/lib/api';
+import { useAuth } from '@/hooks/useAuth';
 import Loading from '@/app/components/atoms/Loading/Loading';
 
 export default function InvoicesRedirect() {
   const router = useRouter();
+  const { user, isLoading, isAuthenticated } = useAuth();
 
   useEffect(() => {
-    const authToken = getAuthToken();
-    if (!authToken) {
+    if (isLoading) return;
+    if (!isAuthenticated && !user) {
       router.replace('/login?returnTo=/invoices');
       return;
     }
 
-    const portalArea = localStorage.getItem('portal_area') || 'client';
-    if (portalArea === 'freelancer') {
+    const role = (user?.user_type || user?.role || 'client').toLowerCase();
+    if (role === 'freelancer') {
       router.replace('/freelancer/invoices');
-    } else if (portalArea === 'admin') {
-      router.replace('/admin/dashboard');
+    } else if (role === 'admin') {
+      router.replace('/admin/payments');
     } else {
       router.replace('/client/invoices');
     }
-  }, [router]);
+  }, [user, isLoading, isAuthenticated, router]);
 
   return <Loading text="Loading invoices..." />;
 }

@@ -78,8 +78,8 @@ const ProfileMenu: React.FC<ProfileMenuProps> = ({
   const renderContent = (item: ProfileMenuItem) => (
     <>
       <span className={cn(commonStyles.itemIcon, themeStyles.itemIcon)}>{item.icon}</span>
-      {item.status && <StatusIndicator status={item.status} className="ml-auto scale-75" />}
       <span className={cn(commonStyles.itemLabel, themeStyles.itemLabel)}>{item.label}</span>
+      {item.status && <StatusIndicator status={item.status} className="ml-auto scale-75" />}
     </>
   );
 

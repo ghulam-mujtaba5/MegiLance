@@ -49,7 +49,14 @@ import {
   Globe,
   Flag,
   PenTool,
-  Bug
+  Bug,
+  Sparkles,
+  Upload,
+  Receipt,
+  Clock,
+  FileSignature,
+  ShieldCheck,
+  LogOut,
 } from 'lucide-react';
 import {
   clientNavItems,
@@ -97,6 +104,13 @@ const iconMap: Record<string, React.ReactNode> = {
   Flag: <Flag size={18} />,
   PenTool: <PenTool size={18} />,
   Bug: <Bug size={18} />,
+  Sparkles: <Sparkles size={18} />,
+  Upload: <Upload size={18} />,
+  Receipt: <Receipt size={18} />,
+  Clock: <Clock size={18} />,
+  FileSignature: <FileSignature size={18} />,
+  ShieldCheck: <ShieldCheck size={18} />,
+  LogOut: <LogOut size={18} />,
 };
 
 // Define the structure for a navigation item

@@ -14,6 +14,8 @@ import {
   Briefcase,
   Users,
   LineChart,
+  User,
+  Sparkles,
 } from 'lucide-react';
 import { useUnreadCounts } from '@/contexts/UnreadCountContext';
 
@@ -43,16 +45,18 @@ const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ userType }) => {
       case 'freelancer':
         return [
           { label: 'Home', href: `${base}/dashboard`, icon: <LayoutDashboard size={20} /> },
-          { label: 'Projects', href: `${base}/projects`, icon: <Search size={20} /> },
+          { label: 'Projects', href: `${base}/projects`, icon: <Briefcase size={20} /> },
           { label: 'Messages', href: `${base}/messages`, icon: <MessageSquare size={20} />, badgeKey: 'messages' },
           { label: 'Alerts', href: `${base}/notifications`, icon: <Bell size={20} />, badgeKey: 'notifications' },
+          { label: 'Profile', href: `${base}/profile`, icon: <User size={20} /> },
         ];
       case 'client':
         return [
           { label: 'Home', href: `${base}/dashboard`, icon: <LayoutDashboard size={20} /> },
-          { label: 'Find Talent', href: `${base}/find-talent`, icon: <Briefcase size={20} /> },
+          { label: 'Talent', href: `${base}/find-talent`, icon: <Sparkles size={20} /> },
           { label: 'Messages', href: `${base}/messages`, icon: <MessageSquare size={20} />, badgeKey: 'messages' },
           { label: 'Alerts', href: `${base}/notifications`, icon: <Bell size={20} />, badgeKey: 'notifications' },
+          { label: 'Profile', href: `${base}/profile`, icon: <User size={20} /> },
         ];
       case 'admin':
         return [
@@ -60,6 +64,7 @@ const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ userType }) => {
           { label: 'Users', href: `${base}/users`, icon: <Users size={20} /> },
           { label: 'Messages', href: `${base}/messages`, icon: <MessageSquare size={20} />, badgeKey: 'messages' },
           { label: 'Analytics', href: `${base}/analytics`, icon: <LineChart size={20} /> },
+          { label: 'Profile', href: `${base}/profile`, icon: <User size={20} /> },
         ];
       default:
         return [];

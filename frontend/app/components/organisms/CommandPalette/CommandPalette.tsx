@@ -48,10 +48,11 @@ function getCommandsForRole(role: string): CommandItem[] {
   if (role === 'client') {
     return [
       { id: 'dashboard', label: 'Dashboard', description: 'Client overview', href: '/client/dashboard', icon: LayoutDashboard, group: 'Navigate', shortcut: '⌘1' },
-      { id: 'find-talent', label: 'Find Talent', description: 'AI-powered talent matching', href: '/client/find-talent', icon: Plus, group: 'Actions', keywords: ['create', 'new', 'hire'] },
-      { id: 'find-talent-2', label: 'Find Talent', description: 'AI-powered talent matching', href: '/client/find-talent', icon: Users, group: 'Actions', keywords: ['search', 'find', 'talent'] },
+      { id: 'find-talent', label: 'Find Talent', description: 'AI-powered talent matching', href: '/client/find-talent', icon: Users, group: 'Actions', keywords: ['search', 'find', 'talent', 'hire'] },
       { id: 'projects', label: 'Projects', description: 'Manage your projects', href: '/client/projects', icon: Briefcase, group: 'Navigate', keywords: ['work'] },
       { id: 'contracts', label: 'Contracts', description: 'View contracts', href: '/client/contracts', icon: FileText, group: 'Navigate' },
+      { id: 'deliverables', label: 'Deliverables', description: 'Review submitted project deliverables', href: '/client/deliverables', icon: Package, group: 'Navigate' },
+      { id: 'invoices', label: 'Invoices', description: 'Invoices and billing receipts', href: '/client/invoices', icon: CreditCard, group: 'Navigate' },
       { id: 'payments', label: 'Payments', description: 'Payment history', href: '/client/payments', icon: CreditCard, group: 'Navigate', keywords: ['billing', 'money'] },
       { id: 'analytics', label: 'Analytics', description: 'Spending & insights', href: '/client/analytics', icon: BarChart3, group: 'Navigate' },
       { id: 'escrow', label: 'Escrow', description: 'Escrow management', href: '/client/escrow', icon: Shield, group: 'Navigate' },
@@ -64,17 +65,18 @@ function getCommandsForRole(role: string): CommandItem[] {
   if (role === 'freelancer') {
     return [
       { id: 'dashboard', label: 'Dashboard', description: 'Freelancer overview', href: '/freelancer/dashboard', icon: LayoutDashboard, group: 'Navigate', shortcut: '⌘1' },
-      { id: 'invitations', label: 'Invitations', description: 'View AI-matched invitations', href: '/freelancer/invitations', icon: Search, group: 'Actions', keywords: ['search', 'jobs', 'Browse'] },
-      { id: 'invitations-2', label: 'Invitations', description: 'View AI-matched invitations', href: '/freelancer/invitations', icon: Plus, group: 'Actions', keywords: ['apply'] },
-      { id: 'my-projects', label: 'My Projects', description: 'Active work', href: '/freelancer/projects', icon: Briefcase, group: 'Navigate' },
-      { id: 'invitations-3', label: 'Invitations', description: 'AI-matched invitations', href: '/freelancer/invitations', icon: FileText, group: 'Navigate' },
-      { id: 'earnings', label: 'Earnings', description: 'View earnings', href: '/freelancer/earnings', icon: TrendingUp, group: 'Navigate' },
-      { id: 'earnings', label: 'Earnings', description: 'Revenue tracking', href: '/freelancer/earnings', icon: TrendingUp, group: 'Navigate', keywords: ['money', 'income'] },
+      { id: 'invitations', label: 'Invitations', description: 'View AI-matched client invitations', href: '/freelancer/invitations', icon: Search, group: 'Actions', keywords: ['search', 'jobs', 'browse', 'invites'] },
+      { id: 'my-projects', label: 'My Projects', description: 'Active work and deliverables', href: '/freelancer/projects', icon: Briefcase, group: 'Navigate' },
+      { id: 'contracts', label: 'Contracts', description: 'Active and past contracts', href: '/freelancer/contracts', icon: FileText, group: 'Navigate' },
+      { id: 'deliverables', label: 'Deliverables', description: 'Submit and track deliverables', href: '/freelancer/deliverables', icon: Package, group: 'Navigate' },
+      { id: 'time-tracking', label: 'Time Tracking', description: 'Log billable hours', href: '/freelancer/time-entries', icon: Clock, group: 'Navigate' },
+      { id: 'earnings', label: 'Earnings', description: 'View earnings and revenue tracking', href: '/freelancer/earnings', icon: TrendingUp, group: 'Navigate', keywords: ['money', 'income'] },
+      { id: 'invoices', label: 'Invoices', description: 'Invoices and payment statements', href: '/freelancer/invoices', icon: CreditCard, group: 'Navigate' },
+      { id: 'escrow', label: 'Escrow', description: 'Milestone escrow status', href: '/freelancer/escrow', icon: Shield, group: 'Navigate' },
       { id: 'wallet', label: 'Wallet', description: 'Balance & withdraw', href: '/freelancer/wallet', icon: Wallet, group: 'Navigate' },
       { id: 'portfolio', label: 'Portfolio', description: 'Showcase work', href: '/freelancer/portfolio', icon: Eye, group: 'Navigate' },
       { id: 'analytics', label: 'Analytics', description: 'Performance stats', href: '/freelancer/analytics', icon: BarChart3, group: 'Navigate' },
       { id: 'skills', label: 'Skills', description: 'Manage skills', href: '/freelancer/skills', icon: Award, group: 'Navigate' },
-      { id: 'time-tracking', label: 'Time Tracking', description: 'Log hours', href: '/freelancer/time-entries', icon: Clock, group: 'Navigate' },
       ...common,
     ];
   }
@@ -83,6 +85,7 @@ function getCommandsForRole(role: string): CommandItem[] {
     return [
       { id: 'dashboard', label: 'Dashboard', description: 'Admin overview', href: '/admin/dashboard', icon: LayoutDashboard, group: 'Navigate', shortcut: '⌘1' },
       { id: 'users', label: 'User Management', description: 'Manage all users', href: '/admin/users', icon: Users, group: 'Management', keywords: ['accounts'] },
+      { id: 'projects', label: 'Projects', description: 'All projects across platform', href: '/admin/projects', icon: Briefcase, group: 'Management' },
       { id: 'disputes', label: 'Disputes', description: 'Resolve conflicts', href: '/admin/disputes', icon: Shield, group: 'Management' },
       { id: 'fraud', label: 'Fraud Detection', description: 'Review flagged items', href: '/admin/fraud-detection', icon: Shield, group: 'Management' },
       { id: 'analytics', label: 'Analytics', description: 'Platform insights', href: '/admin/analytics', icon: BarChart3, group: 'Navigate' },

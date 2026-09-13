@@ -21,10 +21,10 @@ export interface ProfileMenuItem {
 
 // Main public navigation (for home page, marketing pages)
 export const publicNavItems: NavItem[] = [
-  { label: "Home", href: "/", icon: "FaHome" },
-  { label: "How It Works", href: "/how-it-works", icon: "FaInfoCircle" },
-  { label: "Explore", href: "/explore", icon: "FaSearch" },
-  { label: "Pricing", href: "/pricing", icon: "FaMoneyBillWave" },
+  { label: "Home", href: "/", icon: "Home" },
+  { label: "How It Works", href: "/how-it-works", icon: "HelpCircle" },
+  { label: "Explore", href: "/explore", icon: "Search" },
+  { label: "Pricing", href: "/pricing", icon: "CreditCard" },
 ];
 
 // Footer navigation links
@@ -281,9 +281,9 @@ export const aiToolsNavItems: NavItem[] = [
 
 // Profile menu items (common across all user types)
 export const profileMenuItems: ProfileMenuItem[] = [
-  { label: "My Profile", href: "/profile", icon: "FaUser" },
-  { label: "Settings", href: "/settings", icon: "FaCogs" },
-  { label: "Notifications", href: "/notifications", icon: "FaBell" },
+  { label: "My Profile", href: "/profile", icon: "User" },
+  { label: "Settings", href: "/settings", icon: "Settings" },
+  { label: "Notifications", href: "/notifications", icon: "Bell" },
   {
     label: "Logout",
     onClick: async () => {
@@ -320,7 +320,7 @@ export const profileMenuItems: ProfileMenuItem[] = [
         window.location.href = "/login";
       }
     },
-    icon: "FaSignOutAlt",
+    icon: "LogOut",
   },
 ];
 
